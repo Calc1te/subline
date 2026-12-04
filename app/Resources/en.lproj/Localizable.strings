@@ -167,3 +167,8 @@
 "Outline" = "Outline";
 "Faint Backdrop" = "Faint Backdrop";
 "Outline + Backdrop" = "Outline + Backdrop";
+"Preferred Languages…" = "Preferred Languages…";
+"Enter language codes in order, such as ja, en. Languages outside the list come last. Leave blank to turn off language preferences." = "Enter language codes in order, such as ja, en. Languages outside the list come last. Leave blank to turn off language preferences.";
+"Use language codes such as ja, en, or zh-Hans." = "Use language codes such as ja, en, or zh-Hans.";
+"Save" = "Save";
+"Cancel" = "Cancel";

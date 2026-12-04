@@ -37,6 +37,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             guard let self else { return }
             let m = NSMenu(); m.autoenablesItems = false
             self.addCaptionLanguages(to: m)
+            self.addPreferredLanguages(to: m)
             m.addItem(.separator())
             self.addSecondaryLanguages(to: m)
             m.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
@@ -188,6 +189,7 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
         // Captions
         let cap = NSMenuItem(title: L10n.string("Captions"), action: nil, keyEquivalent: "")
         let cm = NSMenu()
+        addPreferredLanguages(to: cm)
         if !model.captionTracks.isEmpty {
             let lang = NSMenuItem(title: L10n.string("Language"), action: nil, keyEquivalent: "")
             let lm = NSMenu(); lm.autoenablesItems = false
@@ -290,6 +292,39 @@ final class StatusMenuController: NSObject, NSMenuDelegate {
             m.addItem(i)
         }
         addTranslations(to: m, current: model.captionTrackID, action: #selector(pickCaption(_:)))
+    }
+
+    private func addPreferredLanguages(to menu: NSMenu) {
+        let item = NSMenuItem(title: L10n.string("Preferred Languages…"),
+                              action: #selector(editPreferredLanguages), keyEquivalent: "")
+        item.target = self
+        menu.addItem(item)
+    }
+
+    @objc private func editPreferredLanguages() {
+        let alert = NSAlert()
+        alert.messageText = L10n.string("Preferred Languages…")
+        alert.informativeText = L10n.string("Enter language codes in order, such as ja, en. Languages outside the list come last. Leave blank to turn off language preferences.")
+        alert.addButton(withTitle: L10n.string("Save"))
+        alert.addButton(withTitle: L10n.string("Cancel"))
+        let field = NSTextField(string: model.preferredCaptionLanguages.joined(separator: ", "))
+        field.frame = NSRect(x: 0, y: 0, width: 300, height: 24)
+        field.placeholderString = "ja, en"
+        field.setAccessibilityLabel(L10n.string("Preferred Languages…"))
+        alert.accessoryView = field
+        NSApp.activate(ignoringOtherApps: true)
+        alert.window.initialFirstResponder = field
+        while alert.runModal() == .alertFirstButtonReturn {
+            let codes = field.stringValue.lowercased().split { $0 == "," || $0 == "，" || $0.isWhitespace }
+                .map(String.init)
+            guard codes.allSatisfy({ $0.range(of: #"^[a-z]{2,3}(-[a-z0-9]{2,8})*$"#, options: .regularExpression) != nil }) else {
+                alert.informativeText = L10n.string("Use language codes such as ja, en, or zh-Hans.")
+                continue
+            }
+            var seen = Set<String>()
+            model.setPreferredCaptionLanguages(codes.filter { seen.insert($0).inserted })
+            return
+        }
     }
 
     /// "Auto-translate ▸" submenu: the user's system languages first, then everything YouTube offers.

@@ -167,3 +167,8 @@
 "Outline" = "描边";
 "Faint Backdrop" = "半透明衬底";
 "Outline + Backdrop" = "描边＋衬底";
+"Preferred Languages…" = "偏好语言…";
+"Enter language codes in order, such as ja, en. Languages outside the list come last. Leave blank to turn off language preferences." = "按偏好顺序输入语言代码，例如 ja, en。未列出的语言排在最后。留空可关闭语言偏好。";
+"Use language codes such as ja, en, or zh-Hans." = "请输入 ja、en 或 zh-Hans 这样的语言代码。";
+"Save" = "保存";
+"Cancel" = "取消";

@@ -167,3 +167,8 @@
 "Outline" = "외곽선";
 "Faint Backdrop" = "옅은 배경";
 "Outline + Backdrop" = "외곽선 + 옅은 배경";
+"Preferred Languages…" = "선호 언어…";
+"Enter language codes in order, such as ja, en. Languages outside the list come last. Leave blank to turn off language preferences." = "ja, en처럼 언어 코드를 선호 순서대로 입력하세요. 목록에 없는 언어는 마지막에 고려합니다. 비워 두면 언어 우선순위를 사용하지 않습니다.";
+"Use language codes such as ja, en, or zh-Hans." = "ja, en, zh-Hans와 같은 언어 코드를 사용하세요.";
+"Save" = "저장";
+"Cancel" = "취소";
